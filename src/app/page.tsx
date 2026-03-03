@@ -1,66 +1,65 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { useEffect, useState } from "react";
+import type { Country } from "./types/country";
+import { CountryR } from "./components/country";
+import "./page.css";
+import Link from "next/link";
+import { api } from "@/lib/api/api";
 
-export default function Home() {
+const App = () => {
+  const [countries, setCountries] = useState<Country[]>([]);
+  const [inputText, setInputText] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchCountries = async () => {
+      try {
+        setLoading(true);
+        const res = await api.get("all?fields=name,flag");
+        setCountries(res.data || []);
+        setError(null);
+      } catch (e: any) {
+        setError(`Error cargando datos: ${e.message || e}`);
+        setCountries([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCountries();
+  }, []);
+
+  const filteredCountries = countries.filter((c) =>
+    c.name.common.toLowerCase().includes(inputText.toLowerCase())
+  );
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="mainContainer">
+      <input
+        className="Buscador"
+        type="text"
+        value={inputText}
+        onChange={(e) => setInputText(e.target.value)}
+        placeholder="Busca un país..."
+      />
+
+      {loading && <h1>Loading...</h1>}
+      {error && <h2>{error}</h2>}
+      
+      {!loading && !error && filteredCountries.length === 0 && (
+        <h2>No se encontraron países con ese nombre.</h2>
+      )}
+
+      <div className="charactersContainer">
+        {filteredCountries.map((c) => (
+          <Link key={c.name.common} href={`/country/${c.name.common}`}>
+            <CountryR country={c} />
+          </Link>
+        ))}
+      </div>
     </div>
   );
-}
+};
+
+export default App;

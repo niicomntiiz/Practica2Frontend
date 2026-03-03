@@ -1,0 +1,19 @@
+.characterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px;
+  border: 2px solid grey;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.Flag {
+  height: 100px;
+  width: 100px;
+  font-size: 50px;
+}

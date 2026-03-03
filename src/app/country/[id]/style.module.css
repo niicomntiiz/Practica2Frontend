@@ -1,0 +1,44 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.countryContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* centra horizontalmente los hijos */
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 20px;
+  width: 90%;            /* ocupa casi todo el ancho */
+  max-width: 600px;      /* ancho máximo */
+  margin: 40px auto;     /* centra en la pantalla */
+  border: 2px solid grey;
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.countryHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.countryHeader h1:first-child {
+  font-size: 80px;
+  margin: 0;
+}
+
+.countryHeader h1:last-child {
+  margin: 0;
+  font-size: 24px;
+}
+
+.countryData h2 {
+  margin: 4px 0;
+  font-size: 18px;
+}
